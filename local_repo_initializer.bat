@@ -46,7 +46,10 @@ echo Questions are finished & goto assembly-repo
 :instructions
 
 cls
-echo Instructions
+echo Instructions & echo.
+
+echo Choose an option in the options menu, if to initialize a repository, read with calm before an action. Press 'Enter' to return to the options menu.
+pause & cls & goto options
 
 :assembly-repo
 
