@@ -25,26 +25,33 @@ echo.
 echo Invalid choice, try again.
 timeout /nobreak /t 5
 
-cls & goto options
+goto options
 
 :questions
 
+cls
 echo Questions & echo.
 
 set /p repoName="Give your local repository a name that you can later recognize:"
-
-if not defined "%repoName%" ( goto init-error )
+if not defined repoName ( goto init-error )
 
 set /p repoURL="Insert the repository HTTPS/SSH URL given by Github.com:"
-
-if not defined "%repoURL%" ( goto init-error )
+if not defined repoURL ( goto init-error )
 
 set /p hasReadme="Will the repository have a README.md? (y/n)"
+if not defined hasReadme ( goto init-error )
 
-if not defined "%hasReadme%" ( goto init-error )
 echo Questions are finished & goto assembly-repo
 
+:instructions
+
+cls
+echo Instructions
+
 :assembly-repo
+
+cls
+echo Assembly Repository
 
 REM Windows commands
 mkdir "%repoName%" || goto init-error
@@ -68,13 +75,12 @@ if /i "%openVSCode%" == "y" (
 
 echo Understandable, you will be redirected to the options menu.
 timeout /t 3
-cls & goto options
+cd .. & cls & goto options
 
 :init-error
+cls
 
 echo An error has occured when trying to initialize the repository, be sure the repository exists before using the executable again.
 timeout /nobreak /t 5
 
 cls & goto options
-
-pause
