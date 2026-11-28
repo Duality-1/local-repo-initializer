@@ -5,16 +5,36 @@ title Local Repository Initializer
 echo Local Repository Initializer
 
 :options
+
 echo.
 
-REM options here
+echo 1 - Initialize a local repository
+echo 2 - See instructions about how to use the executable & REM Will be added soon
+echo 3 - Exit
+
+echo.
+
+set /p choice="Choose one of the options above:"
+
+if "%choice%" == "1" ( goto questions )
+if "%choice%" == "2" ( goto instructions )
+if "%choice%" == "3" ( exit )
+
+echo.
+
+echo Invalid choice, try again.
+timeout /nobreak /t 3
+
+cls & goto options
 
 :questions
+
 echo Questions & echo.
 
 REM questions of configuration here
 
 :init-error
+
 echo An error has occured
 
 REM inform the user an error occured and goto label :options after a timeout
