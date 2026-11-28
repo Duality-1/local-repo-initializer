@@ -31,7 +31,17 @@ cls & goto options
 
 echo Questions & echo.
 
-REM questions of configuration here
+set /p repoName="Give your local repository a name that you can later recognize:"
+
+if not defined "%repoName%" ( goto init-error )
+
+set /p repoURL="Insert the repository HTTPS/SSH URL given by Github.com:"
+
+if not defined "%repoURL%" ( goto init-error )
+
+set /p hasReadme="Will the repository have a README.md? (y/n)"
+
+if not defined "%hasReadme%" ( goto init-error )
 
 :init-error
 
