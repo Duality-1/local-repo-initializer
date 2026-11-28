@@ -56,6 +56,20 @@ git remote add origin "%repoURL%" || goto init-error
 
 if /i "%hasReadme%" == "y" ( echo # %repoName > README.md )
 
+set /p openVSCode="The assembly of the local repository has ended, do you wish to open VSCode? (y/n)"
+
+if /i "%openVSCode%" == "y" (
+    echo Starting VSCode...
+    code .
+    echo VSCode is starting on your computer, the executable will now end.
+    timeout /nobreak /t 3
+    exit
+)
+
+echo Understandable, you will be redirected to the options menu.
+timeout /t 3
+cls & goto options
+
 :init-error
 
 echo An error has occured when trying to initialize the repository, be sure the repository exists before using the executable again.
