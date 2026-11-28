@@ -42,6 +42,19 @@ if not defined "%repoURL%" ( goto init-error )
 set /p hasReadme="Will the repository have a README.md? (y/n)"
 
 if not defined "%hasReadme%" ( goto init-error )
+echo Questions are finished & goto assembly-repo
+
+:assembly-repo
+
+REM Windows commands
+mkdir "%repoName%" || goto init-error
+cd "%repoName%" || goto init-error
+
+REM Git Bash commands
+git init -b main || goto init-error
+git remote add origin "%repoURL%" || goto init-error
+
+if /i "%hasReadme%" == "y" ( echo # %repoName > README.md )
 
 :init-error
 
