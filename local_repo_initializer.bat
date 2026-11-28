@@ -23,7 +23,7 @@ if "%choice%" == "3" ( exit )
 echo.
 
 echo Invalid choice, try again.
-timeout /nobreak /t 3
+timeout /nobreak /t 5
 
 cls & goto options
 
@@ -35,8 +35,9 @@ REM questions of configuration here
 
 :init-error
 
-echo An error has occured
+echo An error has occured when trying to initialize the repository, be sure the repository exists before using the executable again.
+timeout /nobreak /t 5
 
-REM inform the user an error occured and goto label :options after a timeout
+cls & goto options
 
 pause
